@@ -47,55 +47,74 @@
             </div>
 
             <!-- Right Booking Form -->
-            <div id="booking" class="booking-card">
-                <h3><i class="fa-solid fa-taxi"></i> এতিয়াই বুক কৰক</h3>
-                
-                <form id="quickBookingForm">
-                    <div class="form-group">
-                        <label>আপোনাৰ নাম</label>
-                        <input type="text" id="custName" placeholder="পূৰ্ণ নাম লিখক" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>মোবাইল নম্বৰ</label>
-                        <input type="tel" id="custPhone" placeholder="১০ টা সংখ্যাৰ নম্বৰ" required>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>পিক-আপ স্থান</label>
-                            <input type="text" id="pickupLoc" placeholder="যেনে: গুৱাহাটী" required>
-                        </div>
-                        <div class="form-group">
-                            <label>গন্তব্যস্থান (Drop)</label>
-                            <input type="text" id="dropLoc" placeholder="যেনে: শ্বিলং" required>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>তাৰিখ</label>
-                            <input type="date" id="rideDate" required>
-                        </div>
-                        <div class="form-group">
-                            <label>গাড়ীৰ প্ৰকাৰ</label>
-                            <select id="carType">
-                                <option value="Sedan (Dzire/Etios)">Sedan (Dzire/Etios)</option>
-                                <option value="SUV (Ertiga/Innova)">SUV (Ertiga/Innova)</option>
-                                <option value="Hatchback (Swift)">Hatchback (Swift)</option>
-                                <option value="Tempo Traveller">Tempo Traveller</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="submit-btn">
-                        <i class="fa-brands fa-whatsapp"></i> বুকিং নিশ্চিত কৰক (WhatsApp)
-                    </button>
-                </form>
-            </div>
-
+            <section id="fleet-booking" class="booking-card">
+    <h3><i class="fa-solid fa-calculator"></i> গাড়ী বাছক আৰু ভাড়া হিচাপ কৰক</h3>
+    
+    <form id="advancedBookingForm">
+        <!-- ১. গাড়ী বাছনি (Fleet Selection) -->
+        <div class="form-group">
+            <label>গাড়ী বাছনি কৰক (Car Model)</label>
+            <select id="carSelect" onchange="calculateFare()">
+                <option value="Alto" data-rate="12" data-min="1500" data-seats="4">Alto (4-Seater) - ₹12/km</option>
+                <option value="WagonR" data-rate="14" data-min="1800" data-seats="4">WagonR (4-Seater) - ₹14/km</option>
+                <option value="Ertiga" data-rate="18" data-min="2500" data-seats="6">Ertiga (6-Seater) - ₹18/km</option>
+                <option value="Bolero" data-rate="18" data-min="2500" data-seats="7">Bolero (7-Seater) - ₹18/km</option>
+                <option value="Innova" data-rate="24" data-min="3500" data-seats="7">Innova (7-Seater) - ₹24/km</option>
+            </select>
         </div>
-    </section>
+
+        <!-- ২. যাত্ৰাৰ প্ৰকাৰ (Trip Type) -->
+        <div class="form-group">
+            <label>যাত্ৰাৰ প্ৰকাৰ (Trip Type)</label>
+            <select id="tripType" onchange="calculateFare()">
+                <option value="local">স্থানীয় / কিঃমিঃ হিচাপত (Per KM Local)</option>
+                <option value="outstation">দিনৰ হিচাপত (Per Day Rental)</option>
+            </select>
+        </div>
+
+        <!-- ৩. কভাৰ কৰা কিঃমিঃ / দিন আৰু যাত্ৰীৰ সংখ্যা -->
+        <div class="form-row">
+            <div class="form-group" id="distanceGroup">
+                <label id="inputLabel">আনুমানিক কিঃমিঃ (Estimated KM)</label>
+                <input type="number" id="tripUnits" value="100" min="1" oninput="calculateFare()" required>
+            </div>
+            <div class="form-group">
+                <label>যাত্ৰীৰ সংখ্যা (Passengers)</label>
+                <input type="number" id="passengers" value="1" min="1" max="10" required>
+            </div>
+        </div>
+
+        <!-- ৪. স্থান আৰু তাৰিখ -->
+        <div class="form-row">
+            <div class="form-group">
+                <label>পিক-আপ স্থান (Pickup)</label>
+                <input type="text" id="pickup" placeholder="যেনে: গুৱাহাটী" required>
+            </div>
+            <div class="form-group">
+                <label>গন্তব্যস্থান (Drop)</label>
+                <input type="text" id="drop" placeholder="যেনে: শ্বিলং" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>যাত্ৰাৰ তাৰিখ</label>
+            <input type="date" id="travelDate" required>
+        </div>
+
+        <!-- ৫. স্বয়ংক্ৰিয় ভাড়া প্ৰদৰ্শন বক্স (Automatic Price Display) -->
+        <div class="price-box">
+            <span>আনুমানিক মুঠ ভাড়া:</span>
+            <h2 id="totalFare">₹ 1,800</h2>
+            <small id="fareBreakdown">(নূন্যতম ভাড়া প্ৰযোজ্য)</small>
+        </div>
+
+        <!-- ৬. বুকিং বুটাম -->
+        <button type="submit" class="submit-btn">
+            <i class="fa-brands fa-whatsapp"></i> এতিয়াই বুক কৰক (WhatsApp)
+        </button>
+    </form>
+            </section>
+            
 
     <!-- Why Choose Us -->
     <section id="why-us" class="why-us-section">
