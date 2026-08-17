@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নৰ্থ-ইষ্ট ট্ৰেভেলছ & কেব সেৱা | অনলাইন গাড়ী বুকিং</title>
+    
+    <!-- CSS File Link -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- FontAwesome Icons Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-car-side"></i>
+                <span>নৰ্থ-ইষ্ট <span class="highlight">ট্ৰেভেলছ</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="active">হোম</a>
+                <a href="#why-us">আমাৰ বিশেষত্ব</a>
+                <a href="#booking">বুকিং</a>
+            </div>
+            <a href="tel:+919876543210" class="call-btn">
+                <i class="fa-solid fa-phone"></i> কল কৰক
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Booking Form -->
+    <section id="home" class="hero-section">
+        <div class="hero-container">
+            
+            <!-- Left Info -->
+            <div class="hero-text">
+                <span class="badge">সুৰক্ষিত আৰু নিশ্চিত যাত্ৰা</span>
+                <h1>আকাংক্ষিত স্থানলৈ আৰামদায়ক যাত্ৰা কৰক</h1>
+                <p>Ola/Uber ৰ দৰে ভাড়া বঢ়াৰ কোনো চিন্তা নাই (No Surge Pricing)। ১০০% নিশ্চয়তাৰে অগ্ৰিম গাড়ী বুক কৰক।</p>
+                <div class="features-list">
+                    <div><i class="fa-solid fa-circle-check"></i> কোনো লুকাই থকা খৰচ নাই</div>
+                    <div><i class="fa-solid fa-circle-check"></i> অভিজ্ঞ ড্ৰাইভাৰ</div>
+                </div>
+            </div>
+
+            <!-- Right Booking Form -->
+            <div id="booking" class="booking-card">
+                <h3><i class="fa-solid fa-taxi"></i> এতিয়াই বুক কৰক</h3>
+                
+                <form id="quickBookingForm">
+                    <div class="form-group">
+                        <label>আপোনাৰ নাম</label>
+                        <input type="text" id="custName" placeholder="পূৰ্ণ নাম লিখক" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>মোবাইল নম্বৰ</label>
+                        <input type="tel" id="custPhone" placeholder="১০ টা সংখ্যাৰ নম্বৰ" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>পিক-আপ স্থান</label>
+                            <input type="text" id="pickupLoc" placeholder="যেনে: গুৱাহাটী" required>
+                        </div>
+                        <div class="form-group">
+                            <label>গন্তব্যস্থান (Drop)</label>
+                            <input type="text" id="dropLoc" placeholder="যেনে: শ্বিলং" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>তাৰিখ</label>
+                            <input type="date" id="rideDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>গাড়ীৰ প্ৰকাৰ</label>
+                            <select id="carType">
+                                <option value="Sedan (Dzire/Etios)">Sedan (Dzire/Etios)</option>
+                                <option value="SUV (Ertiga/Innova)">SUV (Ertiga/Innova)</option>
+                                <option value="Hatchback (Swift)">Hatchback (Swift)</option>
+                                <option value="Tempo Traveller">Tempo Traveller</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fa-brands fa-whatsapp"></i> বুকিং নিশ্চিত কৰক (WhatsApp)
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="why-us-section">
+        <h2>আমি কিয় অলা/উবেৰতকৈ শ্ৰেষ্ঠ?</h2>
+        
+        <div class="cards-grid">
+            <div class="feature-card">
+                <i class="fa-solid fa-tags icon"></i>
+                <h3>স্থিৰ মূল্য (Fixed Fare)</h3>
+                <p>বৰষুণ বা ট্ৰেফিক হ'লেও ভাড়া বাঢ়ি নাযায়। প্ৰথমেই যি নিশ্চিত কৰা হয়, শেষতো সেইটোৱেই থাকিব।</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-user-shield icon"></i>
+                <h3>১০০% কেব গেৰান্টি</h3>
+                <p>শেষ মুহূৰ্তত ড্ৰাইভাৰে ৰাইড বাতিল কৰাৰ কোনো ভয় নাই। আমি নিশ্চিত সেৱা আগবঢ়াওঁ।</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-route icon"></i>
+                <h3>আউটষ্টেচন আৰু টুৰ পেকেজ</h3>
+                <p>গুৱাহাটী, শ্বিলং, কাজিৰঙা আটাইবোৰ টুৰিষ্ট স্পটৰ বাবে সুলভ মূল্যত নিজস্ব গাড়ীৰ সুবিধা।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 নৰ্থ-ইষ্ট ট্ৰেভেলছ. সর্বস্বত্ব সংৰক্ষিত।</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.getElementById('quickBookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const pickup = document.getElementById('pickupLoc').value;
+            const drop = document.getElementById('dropLoc').value;
+            const date = document.getElementById('rideDate').value;
+            const car = document.getElementById('carType').value;
+
+            const msg = `নমস্কাৰ! মই নতুন গাড়ী বুকিং কৰিব বিচাৰোঁ:%0A%0A👤 *নাম:* ${name}%0A📞 *ফোন:* ${phone}%0A📍 *পিক-আপ:* ${pickup}%0A🏁 *ড্ৰপ:* ${drop}%0A📅 *তাৰিখ:* ${date}%0A🚘 *গাড়ী:* ${car}`;
+            
+            // আপোনাৰ WhatsApp নম্বৰটো ইয়াতে দিয়ক
+            const myPhoneNumber = "919876543210"; 
+
+            window.open(`https://wa.me/${myPhoneNumber}?text=${msg}`, '_blank');
+        });
+    </script>
+</body>
+  </html>
+
