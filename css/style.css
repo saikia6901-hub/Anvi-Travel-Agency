@@ -254,3 +254,31 @@ body {
     }
 }
 
+/* Pricing Box Design */
+.price-box {
+    background-color: #eff6ff;
+    border: 2px dashed #2563eb;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.price-box span {
+    font-size: 14px;
+    color: #4b5563;
+    font-weight: 600;
+}
+
+.price-box h2 {
+    color: #16a34a;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 5px 0;
+}
+
+.price-box small {
+    color: #6b7280;
+    font-size: 12px;
+}
+
